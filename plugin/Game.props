@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RestoreAdditionalProjectSources>https://api.nuget.org/v3/index.json;https://nuget.bepinex.dev/v3/index.json</RestoreAdditionalProjectSources>
+    <CupheadDir Condition="'$(CupheadDir)' == ''">D:\Games\Cuphead</CupheadDir>
+    <ManagedDir>$(CupheadDir)\Cuphead_Data\Managed</ManagedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp;Rewired_Core;UnityEngine;UnityEngine.CoreModule;UnityEngine.Physics2DModule;UnityEngine.IMGUIModule;UnityEngine.JSONSerializeModule;UnityEngine.TextRenderingModule;UnityEngine.AnimationModule;UnityEngine.InputModule">
+      <HintPath>$(ManagedDir)\%(Identity).dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

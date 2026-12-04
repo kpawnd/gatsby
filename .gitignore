@@ -1,0 +1,24 @@
+# .NET build and test outputs
+**/bin/
+**/obj/
+/artifacts/
+**/TestResults/
+
+# Local game reference, install backups, and run logs
+/.local/
+/decompiled/
+/plugin/backup-installed-*/
+/runs/
+
+# IDE and user settings
+/.vs/
+/.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Windows metadata and packaged archives
+Thumbs.db
+Desktop.ini
+*.zip

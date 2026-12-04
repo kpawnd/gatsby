@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="390" viewBox="0 0 820 390" role="img" aria-labelledby="title description">
+  <title id="title">Gatsby boss coverage by encounter group</title>
+  <desc id="description">Of 40 encounters, 32 were cleared on Normal with standard lives, 3 on Simple only with standard lives, and 5 in practice only. Main story: 19 Normal. King Dice minibosses: 9 Normal. DLC story: 1 Normal, 3 Simple only, 2 practice only. King's Leap: 3 Normal, 2 practice only. Graveyard secret: 1 practice only.</desc>
+  <rect x="0.5" y="0.5" width="819" height="389" rx="18" fill="#101925" stroke="#34445a"/>
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <text x="26" y="38" fill="#f3f6fa" font-size="24" font-weight="700">Boss coverage</text>
+    <text x="26" y="61" fill="#b6c4d5" font-size="14">40 encounters, grouped by best verified clear</text>
+
+    <!-- Plot: 26 px per encounter, using the same scale on every row. -->
+    <g stroke="#2c3b50">
+      <path d="M222 84V303 M352 84V303 M482 84V303 M612 84V303 M742 84V303"/>
+    </g>
+    <g fill="#e5edf6" font-size="15" font-weight="600">
+      <text x="26" y="111">Main story</text>
+      <text x="26" y="154">King Dice minibosses</text>
+      <text x="26" y="197">DLC story</text>
+      <text x="26" y="240">King’s Leap</text>
+      <text x="26" y="283">Graveyard secret</text>
+    </g>
+    <g fill="#56dfb3">
+      <rect x="222" y="93" width="494" height="25"/>
+      <rect x="222" y="136" width="234" height="25"/>
+      <rect x="222" y="179" width="26" height="25"/>
+      <rect x="222" y="222" width="78" height="25"/>
+    </g>
+    <rect x="248" y="179" width="78" height="25" fill="#ffc770"/>
+    <g fill="#c1adff">
+      <rect x="326" y="179" width="52" height="25"/>
+      <rect x="300" y="222" width="52" height="25"/>
+      <rect x="222" y="265" width="26" height="25"/>
+    </g>
+    <g fill="#101925" font-size="14" font-weight="700" text-anchor="middle">
+      <text x="469" y="111">19</text>
+      <text x="339" y="154">9</text>
+      <text x="235" y="197">1</text>
+      <text x="287" y="197">3</text>
+      <text x="352" y="197">2</text>
+      <text x="261" y="240">3</text>
+      <text x="326" y="240">2</text>
+      <text x="235" y="283">1</text>
+    </g>
+    <g fill="#b6c4d5" font-size="13" text-anchor="middle">
+      <text x="222" y="322">0</text>
+      <text x="352" y="322">5</text>
+      <text x="482" y="322">10</text>
+      <text x="612" y="322">15</text>
+      <text x="742" y="322">20</text>
+    </g>
+    <path d="M26 339H794" stroke="#34445a"/>
+    <g fill="#e5edf6" font-size="14">
+      <rect x="26" y="356" width="13" height="13" rx="3" fill="#56dfb3"/>
+      <text x="48" y="367">32 Normal · standard lives</text>
+      <rect x="292" y="356" width="13" height="13" rx="3" fill="#ffc770"/>
+      <text x="314" y="367">3 Simple only · standard lives</text>
+      <rect x="579" y="356" width="13" height="13" rx="3" fill="#c1adff"/>
+      <text x="601" y="367">5 Practice only</text>
+    </g>
+  </g>
+</svg>

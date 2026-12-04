@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Game.props" />
+  <PropertyGroup>
+    <AssemblyName>GatsbyBrain</AssemblyName>
+    <RootNamespace>Gatsby</RootNamespace>
+    <BrainDir>$(CupheadDir)\BepInEx\gatsby\brain</BrainDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\host\Gatsby.csproj" Private="false" />
+  </ItemGroup>
+  <Target Name="Deploy" AfterTargets="Build" Condition="Exists('$(CupheadDir)\BepInEx')">
+    <MakeDir Directories="$(BrainDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BrainDir)" />
+  </Target>
+</Project>

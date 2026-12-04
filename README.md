@@ -44,27 +44,12 @@ Requires a local 64-bit Windows installation of Cuphead and the .NET 10 SDK.
 
 All entries in this table have an unseeded **Normal** win with standard lives.
 
-| Boss | CLI `level=` |
+| Region | Bosses cleared |
 | --- | --- |
-| The Root Pack | `Veggies` |
-| Goopy Le Grande | `Slime` |
-| Ribby and Croaks | `Frogs` |
-| Cagney Carnation | `Flower` |
-| Hilda Berg | `FlyingBlimp` |
-| Baroness Von Bon Bon | `Baroness` |
-| Beppi the Clown | `Clown` |
-| Djimmi the Great | `FlyingGenie` |
-| Wally Warbles | `FlyingBird` |
-| Grim Matchstick | `Dragon` |
-| Rumor Honeybottoms | `Bee` |
-| Captain Brineybeard | `Pirate` |
-| Sally Stageplay | `SallyStagePlay` |
-| Werner Werman | `Mouse` |
-| Dr. Kahl's Robot | `Robot` |
-| Cala Maria | `FlyingMermaid` |
-| Phantom Express | `Train` |
-| King Dice (full board and final fight) | `DicePalaceMain` |
-| The Devil | `Devil` |
+| Inkwell Isle One | The Root Pack, Goopy Le Grande, Ribby and Croaks, Cagney Carnation, Hilda Berg |
+| Inkwell Isle Two | Baroness Von Bon Bon, Beppi the Clown, Djimmi the Great, Wally Warbles, Grim Matchstick |
+| Inkwell Isle Three | Rumor Honeybottoms, Captain Brineybeard, Sally Stageplay, Werner Werman, Dr. Kahl's Robot, Cala Maria, Phantom Express |
+| Inkwell Hell | King Dice (full board and final fight), The Devil |
 
 ### King Dice minibosses, DLC, and secret encounters
 
@@ -103,22 +88,10 @@ See [MECHANICS.md](MECHANICS.md) for game rules and attack behavior.
 
 The app streams each fight's results and uses natural RNG, full boss health, standard lives, and no phase skips. Use **Stop run** to give back control and **Open logs** to inspect the latest run folder.
 
-<details>
-<summary>Run from the CLI</summary>
-
-This example runs up to six unseeded attempts on Normal:
-
-```powershell
-dotnet build tools\gatsby -c Release
-.\tools\gatsby\bin\Release\net10.0\gatsby.exe run level=Train difficulty=Normal seed=0 practice=0 hp=1 phase=0 steps=4 every=4 fights=6 untilwin=1
-```
-
-Turn off **Render game** (`render=0`) for faster tests. The CLI command `tune nohit=8` changes the planner's firing preference; `tune` alone resets tuning. `off` alone clears disabled features.
-
-</details>
+Turn off **Render game** for faster tests.
 
 > [!WARNING]
-> The game bridge accepts one client at a time. Connecting from a second app instance or CLI command interrupts the active result stream.
+> The game bridge accepts one client at a time. Connecting from a second app instance interrupts the active result stream.
 
 The log directory is under the **game installation** at `BepInEx\gatsby\runs\<time>-<level>`. `summary.json` records the build and settings, `fights.jsonl` records individual outcomes, and `hits.jsonl` records damage events. A King Dice run also records miniboss clears in `segments.jsonl`. Example unseeded run folders: `1204-142254-Mouse`, `1204-141521-DicePalaceMain`, and `1204-142818-Bee`.
 
@@ -132,11 +105,6 @@ The log directory is under the **game installation** at `BepInEx\gatsby\runs\<ti
 | [`plugin/brain/Planning/`](plugin/brain/Planning/) | Player simulation, move selection, and parry objectives |
 | [`plugin/brain/Runtime/`](plugin/brain/Runtime/), [`plugin/brain/Diagnostics/`](plugin/brain/Diagnostics/) | Run control, input mapping, overlay, and timing |
 | [`tools/gatsby-gui/`](tools/gatsby-gui/) | Windows Forms app for starting and watching runs |
-| [`tools/gatsby/`](tools/gatsby/) | CLI for scripts, benchmarks, and game inspection |
-| [`tools/shared/`](tools/shared/) | TCP client code shared by the GUI and CLI |
-| [`tools/decompile/`](tools/decompile/), [`tools/ildump/`](tools/ildump/) | Game-code reference tools |
 | [`scripts/install.ps1`](scripts/install.ps1) | Install or uninstall Gatsby |
-
-From the repo root, `dotnet run --project tools\decompile -c Release` generates the game reference in `.local/decompiled/`. `.local/` also holds any local install backups and is ignored by Git.
 
 For brain-only changes, `dotnet build plugin\brain -c Release` deploys the brain and triggers a hot reload. Finish active runs before rebuilding. If Cuphead is installed outside the default directory, pass `"-p:CupheadDir=X:\path\Cuphead"` on each plugin build. Host updates require closing Cuphead and rerunning the installer.

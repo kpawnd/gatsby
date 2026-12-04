@@ -52,5 +52,3 @@ The game handles dash input before walking updates facing. It also suppresses no
 | King Dice | Parrying the spinning die selects a roll to move the marker. Board tiles can trigger a miniboss, grant a heart, or send the player back to the start. Lives carry between fights on the board. |
 | The Devil | The clap closes from both sides along the floor. The spider places its drops relative to the player, and its landing hitbox differs from the falling body. |
 | The Howling Aces | Laser warnings precede damage. The final phase rotates the camera while the deck tilts and changes height, affecting controls and landings. |
-
-Engine names such as `LevelPlayerMotor`, `PlanePlayerMotor`, `DragonLevelTail`, and `TrainLevelPlatform` can be checked against the game DLL with [`tools/ildump`](tools/ildump/).
